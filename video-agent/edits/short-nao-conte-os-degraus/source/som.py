@@ -3,6 +3,7 @@ import numpy as np,subprocess,os,json
 H=os.path.dirname(os.path.abspath(__file__));SK=os.path.abspath(H+'/../../../../.claude/skills/short-editing/assets')
 J=json.load(open(H+'/tempos.json'));Z=json.load(open(H+'/tempos_voz.json'));D=Z['D'];MO,MN=np.array(Z['mapa']).T;M=lambda t:np.interp(t,MO,MN);INV=lambda t:np.interp(t,MN,MO)  # tempo da cena <-> tempo da voz
 F={f['id']:f for f in J['falas']};SR=48000;N=int(D*SR);B=np.zeros(N);rng=np.random.default_rng(5)
+for f in Z['falas']:F[f['id']]['w']=[[w,float(INV(k))] for w,k in f['w']]  # palavras da voz atual, no tempo das cenas
 def load(f):return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).astype(float)
 def add(s,t,g=1,cru=0):
     i=int((t if cru else M(t))*SR);n=min(len(s),N-i)
@@ -42,7 +43,7 @@ add(range_(.7),18.72,.09);add(clique(),18.72,.3);add(sopro(1.1,300,1400),20.4,.1
 # "a gente": rebobina e vazio
 z=sfx('zhhh');add(z[::-1],26.75,.3);add(boom(38),28.15,.62);add(sfx('impact-boom'),28.12,.32)
 for k in(28.55,29.15,29.7):add(cor(),k,.6)
-for i in range(13):add(eco(passo(),.35,.6),29.98+i*.105,.3)
+for i in range(int((F['11']['w'][3][1]-.1-29.98)*9)):add(eco(passo(),.35,.6),29.98+i/9,.3)
 for i in range(3):add(sino([(2093,1),(3330,.6),(5100,.3)],.5,11),F['11']['w'][5][1]-.03+i*.16,.05)
 add(boom(46,1.6),F['11']['w'][8][1]+.25,.35);add(eco(sino([(622,1),(659,.8)],2,2),.6),F['11']['w'][8][1]+.2,.03)
 add(drone(8.4),34.0,.05);add(boom(36),37.75,.45);add(cor(),38.25,.5)

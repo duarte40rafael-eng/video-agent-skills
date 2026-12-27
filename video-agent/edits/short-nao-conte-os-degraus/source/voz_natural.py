@@ -49,4 +49,5 @@ D=round(t+OLD['D']-pb,2);V=np.zeros(int(D*SR)+SR)
 for a,s in M:i=int(a*SR);V[i:i+len(s)]+=s
 mapa=[[0,0]]+[[f[k],g[k]] for f,g in zip(OLD['falas'],L) for k in('a','b')]+[[OLD['D'],D]]
 subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','1','-i','-',H+'/../assets/voz.wav'],input=V[:int(D*SR)].astype(np.float32).tobytes(),check=True)
-J={'D':D,'falas':L,'mapa':mapa};json.dump(J,open(H+'/tempos_voz.json','w'),ensure_ascii=False,indent=0);open(H+'/tempos_voz.js','w').write('window.VOZ='+json.dumps(J,ensure_ascii=False));print('duração',D)
+e=np.array([np.sqrt(np.mean(V[int(i*SR/30):int(i*SR/30)+1600]**2)) for i in range(int(D*30)+2)]);boca=[round(float(q),2) for q in np.clip(np.convolve(e,[.25,.5,.25],'same')/.2,0,1)]  # abertura da boca por quadro
+J={'boca':boca,'D':D,'falas':L,'mapa':mapa};json.dump(J,open(H+'/tempos_voz.json','w'),ensure_ascii=False,indent=0);open(H+'/tempos_voz.js','w').write('window.VOZ='+json.dumps(J,ensure_ascii=False));print('duração',D)
