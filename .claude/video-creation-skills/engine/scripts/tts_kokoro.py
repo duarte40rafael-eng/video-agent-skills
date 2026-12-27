@@ -56,6 +56,10 @@ if not os.path.exists(os.path.join(ESPEAK, 'phontab')):
 k = Kokoro(os.path.join(MODELS, 'kokoro-v1.0.onnx'), os.path.join(MODELS, 'voices-v1.0.bin'),
            espeak_config=EspeakConfig(lib_path=espeakng_loader.get_library_path(), data_path=ESPEAK))
 
+# local change: the voice's first letter is its language (pf_dora, pm_alex, pm_santa = Brazilian Portuguese)
+LANG = {'a': 'en-us', 'b': 'en-gb', 'p': 'pt-br', 'e': 'es', 'f': 'fr-fr', 'i': 'it', 'h': 'hi'}
+def lang_of(voice): return LANG.get(voice[:1], 'en-us')
+
 def write_wav(path, samples, sr):
     pcm = (np.clip(samples, -1, 1) * 32767).astype('<i2')
     with wave.open(path, 'wb') as w:
@@ -63,7 +67,7 @@ def write_wav(path, samples, sr):
 
 outdir = os.path.abspath(a.out); os.makedirs(outdir, exist_ok=True)
 if a.sample:
-    s, sr = k.create(say(a.sample), voice=a.voice, speed=a.speed, lang='en-us')
+    s, sr = k.create(say(a.sample), voice=a.voice, speed=a.speed, lang=lang_of(a.voice))
     p = os.path.join(outdir, f'sample_{a.name or a.voice}.wav'); write_wav(p, s, sr); print(p, f'{len(s)/sr:.1f}s')
     sys.stdout.flush(); os._exit(0)
 script = json.load(open(a.script))
@@ -71,7 +75,7 @@ only = set(a.only.split(',')) if a.only else None
 dp = os.path.join(outdir, 'durations.json'); dur = json.load(open(dp)) if os.path.exists(dp) else {}
 for sc in script['scenes']:
     if only and sc['id'] not in only: continue
-    s, sr = k.create(say(sc['text']), voice=sc.get('voice') or a.voice, speed=float(sc.get('speed') or a.speed), lang='en-us')
+    s, sr = k.create(say(sc['text']), voice=sc.get('voice') or a.voice, speed=float(sc.get('speed') or a.speed), lang=lang_of(sc.get('voice') or a.voice))
     thr = 0.01; idx = np.where(np.abs(s) > thr)[0]          # trim silence so word timings start where the words are
     if len(idx): s = s[max(0, idx[0] - int(0.12 * sr)): min(len(s), idx[-1] + int(0.25 * sr))]
     write_wav(os.path.join(outdir, f"{sc['id']}.wav"), s, sr); dur[sc['id']] = len(s) / sr

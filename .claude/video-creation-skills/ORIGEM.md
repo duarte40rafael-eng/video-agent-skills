@@ -4,4 +4,5 @@ Mudanças: caminhos `${CLAUDE_PLUGIN_ROOT}` trocados por caminhos deste projeto;
 
 Para usar na nuvem: instalar `zsh` (`apt-get update && apt-get install -y zsh`) e rodar com
 `CHROME=$(readlink -f /opt/pw-browsers/chromium) VIDEO_CREATION_SKILLS_NO_SANDBOX=1`.
-A voz gratuita (Kokoro) não vem junto: ver `engine/references/setup.md`.
+`engine/scripts/tts_kokoro.py` escolhe o idioma pela voz: `pf_dora`, `pm_alex` e `pm_santa` falam português do Brasil.
+A voz gratuita (Kokoro) não vem junto e some quando o ambiente é recriado: ver `engine/references/setup.md` (cerca de 350 MB).
