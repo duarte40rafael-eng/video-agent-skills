@@ -1,10 +1,11 @@
 # mistura final: voz + efeitos sintetizados + trilha da biblioteca do short-editing. uso: python3 som.py
 import numpy as np,subprocess,os,json
 H=os.path.dirname(os.path.abspath(__file__));SK=os.path.abspath(H+'/../../../../.claude/skills/short-editing/assets')
-J=json.load(open(H+'/tempos.json'));D=J['D'];F={f['id']:f for f in J['falas']};SR=48000;N=int(D*SR);B=np.zeros(N);rng=np.random.default_rng(5)
+J=json.load(open(H+'/tempos.json'));Z=json.load(open(H+'/tempos_voz.json'));D=Z['D'];MO,MN=np.array(Z['mapa']).T;M=lambda t:np.interp(t,MO,MN);INV=lambda t:np.interp(t,MN,MO)  # tempo da cena <-> tempo da voz
+F={f['id']:f for f in J['falas']};SR=48000;N=int(D*SR);B=np.zeros(N);rng=np.random.default_rng(5)
 def load(f):return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).astype(float)
-def add(s,t,g=1):
-    i=int(t*SR);n=min(len(s),N-i)
+def add(s,t,g=1,cru=0):
+    i=int((t if cru else M(t))*SR);n=min(len(s),N-i)
     if n>0 and i>=0:B[i:i+n]+=s[:n]*g
 tt=lambda d:np.arange(int(d*SR))/SR
 def lp(s,fc):n=len(s)*2;f=np.fft.rfftfreq(n,1/SR);return np.fft.irfft(np.fft.rfft(s,n)/(1+(f/fc)**4),n)[:len(s)]
@@ -53,12 +54,12 @@ add(drone(9.6,(49,51.9,73.4)),45.6,.07)
 for k in(F['17']['a'],F['18']['a'],F['19']['a']):
     add(eco(passo(.8),.5),k-.05,.6);add(clique(),k+.62,.35);add(boom(42,1.3),k+.62,.2)
 for n in range(15):add(eco(passo(.9),.45,.7),53.02+n*.13,.34)
-r=sfx('riser');r=r[-int(2.2*SR):];add(r,54.98-len(r)/SR,.45)
+r=sfx('riser');r=r[-int(2.2*SR):];add(r,M(54.98)-len(r)/SR,.45,1)
 for k in(53.1,53.6,54.05,54.45,54.8):add(cor(),k,.7)
-B[int(54.99*SR):int(55.2*SR)]*=.0;add(cor(),55.6,.3)
+B[int(M(54.99)*SR):int(M(55.2)*SR)]*=.0;add(cor(),55.6,.3)
 # a mão, a Lia
 add(sopro(.25),56.1,.25);add(sfx('impact-boom'),56.22,.4);add(eco(sino([(523,1),(659,.8),(784,.7),(1046,.4)],3.4,1),.5),56.35,.06)
-t=tt(6.4);env=np.minimum(1,np.minimum(t/1.3,(6.4-t)/1));pad=sum(np.sin(2*np.pi*f*t+.6*np.sin(2*np.pi*(.2+i*.07)*t)) for i,f in enumerate((130.8,196,261.6,329.6,392,493.9)))*env;add(lp(pad,1200)*np.interp(t,[0,1.6,1.9,3.5,3.9,6.4],[1,1,.3,.3,1.15,1.15]),56.6,.028)
+t=tt(6.4);env=np.minimum(1,np.minimum(t/1.3,(6.4-t)/1));pad=sum(np.sin(2*np.pi*f*t+.6*np.sin(2*np.pi*(.2+i*.07)*t)) for i,f in enumerate((130.8,196,261.6,329.6,392,493.9)))*env;add(lp(pad,1200)*np.interp(INV(M(56.6)+t),[58.2,58.4,60.2,60.5],[1,.3,.3,1.15]),56.6,.028)
 for i,f in enumerate((659,784,988,1046,988,784,1046,1318)):add(eco(sino([(f,1),(f*2,.25)],1.4,3.2),.5),60.25+i*.24,.034)
 # a letra era minha; as sombras
 add(boom(40),62.24,.55);add(sopro(.4),63.95,.2)
@@ -69,9 +70,10 @@ for k in(68.6,69.25):add(cor(),k,.45)
 # trilha
 T=np.arange(N)/SR
 def trilha(n,ini,a,b,pts,off=0):
+    a,b=float(M(a)),float(M(b));pts=[(float(M(p)),g) for p,g in pts]
     m=load(f'{SK}/music/{n}.mp3')[int(off*SR):];m=np.resize(m,int((b-a)*SR));o=np.zeros(N);i=int(a*SR);k=min(len(m),N-i);o[i:i+k]=m[:k];return o*np.interp(T,*zip(*pts))
-m=trilha('enquete',0,0,28.3,[(0,.55),(13.9,.55),(13.98,.1),(14.3,.45),(26.7,.45),(26.9,.05),(28.3,0)],4)+trilha('thriller',0,28.2,55,[(28.2,0),(29.9,.5),(34,.42),(41.8,.4),(45.3,.12),(48.6,.25),(53,.45),(54.95,.75),(54.99,0)],8)+trilha('sonar',0,62.2,D,[(62.2,0),(62.4,.5),(69.6,.45),(D,.35)],2)
+m=trilha('enquete',0,0,28.3,[(0,.55),(13.9,.55),(13.98,.1),(14.3,.45),(26.7,.45),(26.9,.05),(28.3,0)],4)+trilha('thriller',0,28.2,55,[(28.2,0),(29.9,.5),(34,.42),(41.8,.4),(45.3,.12),(48.6,.25),(53,.45),(54.95,.75),(54.99,0)],8)+trilha('sonar',0,62.2,70.17,[(62.2,0),(62.4,.5),(69.6,.45),(70.17,.35)],2)
 V=load(H+'/../assets/voz.wav');V=np.pad(V,(0,max(0,N-len(V))))[:N]
-V=V*np.interp(np.arange(N)/SR,[58.3,58.4,60.2,60.35],[1,1.25,1.25,1]);e=np.sqrt(np.maximum(0,np.convolve(V**2,np.ones(4800)/4800,'same')));duck=1-.5*np.clip(e/.05,0,1);duck=np.convolve(duck,np.ones(7200)/7200,'same')
+V=V*np.interp(INV(np.arange(N)/SR),[58.3,58.4,60.2,60.35],[1,1.25,1.25,1]);e=np.sqrt(np.maximum(0,np.convolve(V**2,np.ones(4800)/4800,'same')));duck=1-.5*np.clip(e/.05,0,1);duck=np.convolve(duck,np.ones(7200)/7200,'same')
 mix=V*1.9+(m*.55)*duck+B*.62*(.45+.55*duck);mix=np.tanh(mix*.95);mix[-480:]*=np.linspace(1,.0,480)
 subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-af','loudnorm=I=-14:TP=-1.5:LRA=11,volume=0.6dB,alimiter=limit=0.82:level=0:attack=3:release=60,aresample=48000','-ac','2',H+'/../assets/mix.wav'],input=mix.astype(np.float32).tobytes(),check=True)
