@@ -87,7 +87,7 @@ printf 'raw/\nout/\nclips_kokoro/\nintro/clips_kokoro/\n*.wav\n' > "$D/.gitignor
 beats() {   # $1 = file, $2 = beat prefix
 cat > "$1" <<EOF
 {
- "_note": "Source: <where every claim comes from>. say = spoken, cap = caption (<= 42 chars per block after splitting). tts_speed: Kokoro synthesis speed, keep 1.0 (~150 wpm; pace with "pause" after each line and "gap" after a beat), per file / beat / line. gap: hold after a beat; put navigation there.",
+ "_note": "Source: <where every claim comes from>. say = spoken, cap = caption (<= 42 chars per block after splitting). tts_speed: Kokoro synthesis speed, keep 1.0 (~150 wpm; pace with 'pause' after each line and 'gap' after a beat), per file / beat / line. gap: hold after a beat; put navigation there.",
  "kokoro_voice": "$VOICE",
  "tts_speed": 1.0, "pause": 0.45,
  "gap": 1.2,

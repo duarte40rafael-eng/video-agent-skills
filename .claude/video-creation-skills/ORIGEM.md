@@ -6,3 +6,7 @@ Para usar na nuvem: instalar `zsh` (`apt-get update && apt-get install -y zsh`) 
 `CHROME=$(readlink -f /opt/pw-browsers/chromium) VIDEO_CREATION_SKILLS_NO_SANDBOX=1`.
 `engine/scripts/tts_kokoro.py` escolhe o idioma pela voz: `pf_dora`, `pm_alex` e `pm_santa` falam português do Brasil.
 A voz gratuita (Kokoro) não vem junto e some quando o ambiente é recriado: ver `engine/references/setup.md` (cerca de 350 MB).
+
+Correções de 27/12/2026, depois de testar cada skill:
+- links `../../engine/` das SKILL.md apontam para `../../video-creation-skills/engine/` (quebrados pela instalação manual);
+- `new_demo.sh`: aspas simples no `_note` do beats.json (o original gerava JSON inválido).

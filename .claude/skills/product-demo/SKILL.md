@@ -42,8 +42,8 @@ review and export steps apply here unchanged. Read references by section with `p
 1. **Intake** (make-video step 1). Type `product-demo`, `slides-then-demo`, `tutorial` or `multi-surface-story`.
 2. **Scaffold**: `bash $SK/new_demo.sh <dir> --surface web --url <url>` | `--surface desktop --app "<App name>"` |
    `--surface cli --cmd "<command>"` | `--surface story`; slides first: `zsh $SK/new_video.sh <dir> --type slides-then-demo --surface web ...`.
-   Read [live-demo.md](../../engine/references/live-demo.md) (web/desktop), [story-demo.md](../../engine/references/story-demo.md)
-   (several surfaces) and [cursor.md](../../engine/references/cursor.md).
+   Read [live-demo.md](../../video-creation-skills/engine/references/live-demo.md) (web/desktop), [story-demo.md](../../video-creation-skills/engine/references/story-demo.md)
+   (several surfaces) and [cursor.md](../../video-creation-skills/engine/references/cursor.md).
 3. **Script, then story review** (make-video step 3): every line names what is on screen when it is spoken.
 4. **Voice** (make-video step 4).
 5. **Rehearse until clean, then take**: rehearse prints MISSING / OFFSCREEN / LATE; fix the plan until none remain, then

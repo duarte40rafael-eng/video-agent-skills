@@ -15,11 +15,13 @@
 // ../engine-macos/short.mjs (macOS, Windows: VideoToolbox when ffmpeg has it) and ../engine-linux/short.mjs (Linux: a
 // machine-wide job queue, tuned for a many-core server without GPU). Everything they share stays here (short.html, lib/,
 // fonts/, templates/, platform.mjs, chrome.mjs, audio.mjs, camera.mjs...). SHORT_EDITING_DRIVER=macos|linux forces one.
+// Local change: a Linux machine with under 16 cores takes the engine-macos driver too, the server one fails there.
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), want = process.env.SHORT_EDITING_DRIVER;
 const linux = path.join(HERE, '../engine-linux/short.mjs'), macos = path.join(HERE, '../engine-macos/short.mjs');
-const driver = want === 'linux' ? linux : want === 'macos' ? macos : process.platform === 'linux' && fs.existsSync(linux) ? linux : macos;
+const driver = want === 'linux' ? linux : want === 'macos' ? macos : process.platform === 'linux' && os.availableParallelism() >= 16 && fs.existsSync(linux) ? linux : macos;
 await import(pathToFileURL(driver).href);

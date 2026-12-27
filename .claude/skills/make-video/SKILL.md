@@ -37,7 +37,7 @@ and rebuild.
 
 ## Rules
 Precedence: the user's words in this conversation > the brand kit's `house-rules.md` > the defaults below > references.
-Most are enforced by the scaffold and the checks; reasons and numbers: [house-style.md](../../engine/references/house-style.md).
+Most are enforced by the scaffold and the checks; reasons and numbers: [house-style.md](../../video-creation-skills/engine/references/house-style.md).
 - **Brand**: the kit's colours only (`primary`, `secondary`, `highlight` once per video as `.focal`, `ink`, `positive`);
   its display / body / mono faces; logo + title on intro frame 0, logo on every outro; one hero gradient; self-made or
   licensed music; a character keeps its colours.
@@ -78,39 +78,39 @@ Most are enforced by the scaffold and the checks; reasons and numbers: [house-st
 - **Reel exemptions** (type `reel` only): snap camera on re-built UI, moving headline chips, no captions without a voice.
 
 ## Workflow
-Seven steps. Each names the one reference to read first; [workflow.md](../../engine/references/workflow.md) has every flag,
+Seven steps. Each names the one reference to read first; [workflow.md](../../video-creation-skills/engine/references/workflow.md) has every flag,
 path and worked example. On an unfinished video run `python3 $SK/where.py <dir>` first: it prints the step you are at, the
 exact next command and the human check; open your reply with its YOU ARE AT line.
 
-**1. Intake** ([intake.md](../../engine/references/intake.md), [intent.md](../../engine/references/intent.md)). Infer, then
+**1. Intake** ([intake.md](../../video-creation-skills/engine/references/intake.md), [intent.md](../../video-creation-skills/engine/references/intent.md)). Infer, then
 ask at most 3 questions (source, type, audience, platform), each with a default; ask nothing when the request is clear.
 `python3 $SK/brief.py infer "<the user's request, verbatim>" --out <parent>/draft.json`. Choose the type by intent: a type
 they asked for in any words wins, else the viewer's goal. Record it in brief `intent`; `brief.py infer` / `route` are hints.
 
-**2. Scaffold** ([styles.md](../../engine/references/styles.md)). Recording the real product is a demo path (product-demo
+**2. Scaffold** ([styles.md](../../video-creation-skills/engine/references/styles.md)). Recording the real product is a demo path (product-demo
 skill); everything animated is a stage path. Stage, short, slides then demo: `zsh $SK/new_video.sh <dir> --from draft.json
 --type <type> [--look diagram|scenes] --title "Ship the *report* once" --hook-stake "3 hours a week" [--cta "..."]`
 (the CTA defaults to the brand kit's). Set brief `subject`.
 
-**3. Script, then a story review** ([craft.md](../../engine/references/craft.md)). Every beat in `beats.json` gets `q`,
+**3. Script, then a story review** ([craft.md](../../video-creation-skills/engine/references/craft.md)). Every beat in `beats.json` gets `q`,
 `value`, `next` (`python3 $SK/check_story.py <dir>`); write for the ear, in the kit's voice (`tone.md`, `voice.banned`). A fresh
 subagent that has not seen the source reads the `say` lines and each `q`; fix until clean, then show the user the script.
 No voice yet.
 
-**4. Voice** ([voice.md](../../engine/references/voice.md)). Default: `python3 $SK/voice.py <dir>` (Kokoro, free, local; pace from
+**4. Voice** ([voice.md](../../video-creation-skills/engine/references/voice.md)). Default: `python3 $SK/voice.py <dir>` (Kokoro, free, local; pace from
 `pause` and `gap`, never speed). Paid voices (ElevenLabs) only when the user wants them: 3-4 candidate stock voices, then
 `python3 $SK/voice.py <dir> --engine eleven --voice <id>` prints the cost and a hash; `--approve <hash>` only after the user agrees
 to that cost. Ask once whether their ElevenLabs plan is free or paid: free plans carry no commercial licence and require
 crediting ElevenLabs, so say so before a free-plan voice goes into anything public. Stock voices only: a cloned or custom
 voice of a real person needs that person's consent, confirmed by the user. Reels skip this (music sets the clock).
 
-**5. Build** ([engine.md](../../engine/references/engine.md), [cursor.md](../../engine/references/cursor.md)).
+**5. Build** ([engine.md](../../video-creation-skills/engine/references/engine.md), [cursor.md](../../video-creation-skills/engine/references/cursor.md)).
 `zsh $SK/build_video.sh <dir> stills` (look at `out/sheet.png`, `zsh $SK/final_sheet.sh <dir>`), `zsh $SK/build_video.sh <dir> lint`,
 then `zsh $SK/build_video.sh <dir> video` in the background. Before heavy work outside the scripts:
 `bash $SK/wait_idle.sh --for render|take`. Recordings are off until the user names one product: see the product-demo skill.
 
-**6. Review** ([review.md](../../engine/references/review.md), [critic.md](../../engine/references/critic.md),
-[fixing.md](../../engine/references/fixing.md)). `python3 $SK/review.py <dir>` must exit 0 (gates G1-G13; fixes in fixing.md).
+**6. Review** ([review.md](../../video-creation-skills/engine/references/review.md), [critic.md](../../video-creation-skills/engine/references/critic.md),
+[fixing.md](../../video-creation-skills/engine/references/fixing.md)). `python3 $SK/review.py <dir>` must exit 0 (gates G1-G13; fixes in fixing.md).
 Then a fresh critic subagent by the fixed protocol, its message the output of `python3 $SK/review.py <dir> --critic-prompt` (the
 verbatim prompt, inputs bundled in `out/critic_inputs.md`), and `python3 $SK/compare.py pair` against the nearest earlier video
 the user liked, when there is one. A video ships only when every gate passes and every applicable critic row scores >= 4.
@@ -142,11 +142,11 @@ aspect, tone, opening, looks, the character and series variation (`--seed`): sty
 ## Read next
 | When | Read |
 |---|---|
-| first run on a Mac | [setup.md](../../engine/references/setup.md) |
-| any step needs more than the paragraph above | [workflow.md](../../engine/references/workflow.md) |
-| a default rule's reason | [house-style.md](../../engine/references/house-style.md) |
-| a gate fails or the user names a symptom | [fixing.md](../../engine/references/fixing.md) |
-| type, look, ending, character, reel exemptions | [styles.md](../../engine/references/styles.md) |
-| stage markup, lint codes, motion graphics | [engine.md](../../engine/references/engine.md) |
-| curves, stagger, tilt, text entrances, shimmer grounds | [brand-motion.md](../../engine/references/brand-motion.md) |
-| recording a real product | the product-demo skill, [live-demo.md](../../engine/references/live-demo.md) |
+| first run on a Mac | [setup.md](../../video-creation-skills/engine/references/setup.md) |
+| any step needs more than the paragraph above | [workflow.md](../../video-creation-skills/engine/references/workflow.md) |
+| a default rule's reason | [house-style.md](../../video-creation-skills/engine/references/house-style.md) |
+| a gate fails or the user names a symptom | [fixing.md](../../video-creation-skills/engine/references/fixing.md) |
+| type, look, ending, character, reel exemptions | [styles.md](../../video-creation-skills/engine/references/styles.md) |
+| stage markup, lint codes, motion graphics | [engine.md](../../video-creation-skills/engine/references/engine.md) |
+| curves, stagger, tilt, text entrances, shimmer grounds | [brand-motion.md](../../video-creation-skills/engine/references/brand-motion.md) |
+| recording a real product | the product-demo skill, [live-demo.md](../../video-creation-skills/engine/references/live-demo.md) |

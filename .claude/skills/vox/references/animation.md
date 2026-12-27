@@ -159,7 +159,7 @@ import { pathToFileURL } from 'node:url';
 
 const [html, out] = process.argv.slice(2);
 const FPS = 30;
-const browser = await puppeteer.launch({ args: ['--allow-file-access-from-files'] });
+const browser = await puppeteer.launch({ args: ['--allow-file-access-from-files', ...(process.getuid?.() === 0 ? ['--no-sandbox'] : [])] });
 const page = await browser.newPage();
 await page.setViewport({ width: 1080, height: 1920 });
 await page.goto(pathToFileURL(path.resolve(html)).href + '?capture', { waitUntil: 'networkidle0' });
