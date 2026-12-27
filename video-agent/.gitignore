@@ -1,0 +1,7 @@
+*.mp4
+*.wav
+stills/
+.env
+.tmp/
+takes/
+*.ttf
