@@ -1,7 +1,10 @@
 # efeitos da abertura, todos sintetizados. uso: python3 som_abertura.py saida.wav
 import numpy as np,subprocess,sys
-SR=48000;D=14;N=SR*D;m=np.zeros(N+SR);g=np.random.default_rng(4)
-def add(t,x,v=1):i=int(t*SR);m[i:i+len(x)]+=x*v
+SR=48000;D=15.9;N=int(SR*D);
+MAPA=[[0,0],[2.55,3.05],[3.6,4.1],[5.6,5.75],[6.5,6.6],[7.5,7.32],[8.55,8.4],[10.4,9.85],[11.7,10.35],[12.4,11.05],[12.85,11.6],[14.25,12.5],[15.9,14]] # igual ao de voz_abertura.py
+J=lambda t:float(np.interp(t,[b for a,b in MAPA],[a for a,b in MAPA])) # cena -> vídeo
+m=np.zeros(N+SR);g=np.random.default_rng(4)
+def add(t,x,v=1):i=int(J(t)*SR);m[i:i+len(x)]+=x*v
 T=lambda d:np.arange(int(d*SR))/SR
 def bp(x,a,b):F=np.fft.rfft(x);f=np.fft.rfftfreq(len(x),1/SR);F*=1/(1+(a/np.maximum(f,1))**4)/(1+(f/b)**4);return np.fft.irfft(F,len(x))
 def bat(f,d=.25,q=22):t=T(d);return np.sin(2*np.pi*f*t*(1+.6*np.exp(-t*40)))*np.exp(-t*q)+bp(g.normal(size=len(t)),200,1800)*np.exp(-t*60)*.6
@@ -21,6 +24,6 @@ add(9.95,nota(880,.35,9),.16);add(10.35,nota(523,.3,9),.15);add(10.75,nota(784,.
 add(11.75,nota(659,.4,7),.15)
 for f in(98,103.8):add(12.6,nota(f,1.2,2.4),.33)
 add(12.6,bat(60,.5,8),.8)
-b=T(D);cont=sum(np.where((b*3.0%4).astype(int)==k,1,0)*np.sin(2*np.pi*f*b) for k,f in enumerate((73.4,87.3,110,87.3)))*np.exp(-((b*3)%1)*3.2)*np.minimum(1,((b*3)%1)*30);m[:N]+=cont*.17*((b<3.1)|(b>7.3))
+b=T(D);cont=sum(np.where((b*3.0%4).astype(int)==k,1,0)*np.sin(2*np.pi*f*b) for k,f in enumerate((73.4,87.3,110,87.3)))*np.exp(-((b*3)%1)*3.2)*np.minimum(1,((b*3)%1)*30);m[:N]+=cont*.17*((b<2.6)|(b>7.5))
 m=np.tanh(m[:N]*1.1);m[-9600:]*=np.linspace(1,0,9600)
 subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-af','loudnorm=I=-17:TP=-2','-ar','48000','-ac','2',sys.argv[1]],input=m.astype(np.float32).tobytes(),check=True)
