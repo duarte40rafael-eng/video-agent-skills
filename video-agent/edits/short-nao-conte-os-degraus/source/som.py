@@ -75,6 +75,6 @@ def trilha(n,ini,a,b,pts,off=0):
     m=load(f'{SK}/music/{n}.mp3')[int(off*SR):];m=np.resize(m,int((b-a)*SR));o=np.zeros(N);i=int(a*SR);k=min(len(m),N-i);o[i:i+k]=m[:k];return o*np.interp(T,*zip(*pts))
 m=trilha('enquete',0,0,28.3,[(0,.55),(13.9,.55),(13.98,.1),(14.3,.45),(26.7,.45),(26.9,.05),(28.3,0)],4)+trilha('thriller',0,28.2,55,[(28.2,0),(29.9,.5),(34,.42),(41.8,.4),(45.3,.12),(48.6,.25),(53,.45),(54.95,.75),(54.99,0)],8)+trilha('sonar',0,62.2,70.17,[(62.2,0),(62.4,.5),(69.6,.45),(70.17,.35)],2)
 V=load(H+'/../assets/voz.wav');V=np.pad(V,(0,max(0,N-len(V))))[:N]
-V=V*np.interp(INV(np.arange(N)/SR),[58.3,58.4,60.2,60.35],[1,1.25,1.25,1]);e=np.sqrt(np.maximum(0,np.convolve(V**2,np.ones(4800)/4800,'same')));duck=1-.5*np.clip(e/.05,0,1);duck=np.convolve(duck,np.ones(7200)/7200,'same')
+V=V*np.interp(INV(np.arange(N)/SR),[58.3,58.4,60.2,60.35],[1,1.25,1.25,1]);e=np.sqrt(np.maximum(0,np.convolve(V**2,np.ones(4800)/4800,'same')));duck=1-.68*np.clip(e/.05,0,1);duck=np.convolve(duck,np.ones(7200)/7200,'same')
 mix=V*1.9+(m*.55)*duck+B*.62*(.45+.55*duck);mix=np.tanh(mix*.95);mix[-480:]*=np.linspace(1,.0,480)
 subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-af','loudnorm=I=-14:TP=-1.5:LRA=11,volume=0.6dB,alimiter=limit=0.82:level=0:attack=3:release=60,aresample=48000','-ac','2',H+'/../assets/mix.wav'],input=mix.astype(np.float32).tobytes(),check=True)

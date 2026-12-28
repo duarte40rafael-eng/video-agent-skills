@@ -1,4 +1,4 @@
-# narração natural: tomadas do Qwen3-TTS (~/.qwen-tts/takes) -> assets/voz.wav + tempos_voz.json/js. uso: python3 voz_natural.py A1 B2 ...
+# narração natural: tomadas do Qwen3-TTS (clona.py + voz-br/troca.py, em ~/.qwen-tts/takes_br) -> assets/voz.wav + tempos_voz.json/js. uso: python3 voz_natural.py A1 B2 ...
 # As cenas continuam escritas nos tempos de tempos.json; historia.html e som.py convertem para os tempos desta voz.
 import itertools,json,os,re,subprocess,sys
 import numpy as np
@@ -10,21 +10,24 @@ def ler(f,fx='anull'):return np.frombuffer(subprocess.run(['ffmpeg','-v','error'
 FX='highpass=f=70,equalizer=f=250:t=q:w=1:g=-1.5,equalizer=f=3500:t=q:w=1.2:g=1.5,acompressor=threshold=-22dB:ratio=2.5:attack=8:release=120'
 def cortar(f,ids,fx=FX,lim=.42):
     # corta por frases: acha os silêncios e escolhe os que batem com o tamanho de cada frase (os tempos de palavra do Whisper erram perto de pausas)
-    x=ler(f,fx);h=480;e=np.array([np.sqrt(np.mean(x[i:i+h]**2)) for i in range(0,len(x)-h,h)]);e=np.convolve(e,np.ones(5)/5,'same');v=e>.045*np.percentile(e,97)
+    x=ler(f,fx);h=480;e=np.array([np.sqrt(np.mean(x[i:i+h]**2)) for i in range(0,len(x)-h,h)]);e=np.convolve(e,np.ones(5)/5,'same');e97=np.percentile(e,97)
     fr=[(i,p.split()) for i in ids for p in re.split(r'(?<=[.?!:])\s+',L0[i]['text'])];c=[sum(len(n(w)) for w in p) for _,p in fr]
-    on=np.where(v)[0];z0,z1=on[0],on[-1]+1;sil=[];k=z0
-    while k<z1:
-        if v[k]:k+=1;continue
-        q=k
-        while not v[q]:q+=1
-        if q-k>=12:sil.append((k,q))
-        k=q
-    cum=np.concatenate([[0],np.cumsum(v)]);melhor=None
-    for cb in itertools.combinations(sil,len(fr)-1):
-        a=[z0]+[q for _,q in cb];b=[p for p,_ in cb]+[z1];d=np.array([cum[q]-cum[p] for p,q in zip(a,b)]);r=d.sum()/sum(c)
-        custo=sum(np.log((q+8)/(r*w+8))**2 for q,w in zip(d,c))-.15*sum(min(q-p,60)/60 for p,q in cb)
-        if melhor is None or custo<melhor[0]:melhor=(custo,a,b)
-    _,a,b=melhor;out={}
+    melhor=None
+    for lim_e,mn in((.045,12),(.045,7),(.07,7),(.1,5),(.15,4),(.2,3)):  # fala emendada: afrouxa até achar pausas suficientes
+        v=e>lim_e*e97;on=np.where(v)[0];z0,z1=on[0],on[-1]+1;sil=[];k=z0
+        while k<z1:
+            if v[k]:k+=1;continue
+            q=k
+            while not v[q]:q+=1
+            if q-k>=mn:sil.append((k,q))
+            k=q
+        cum=np.concatenate([[0],np.cumsum(v)]);pass
+        for cb in itertools.combinations(sil,len(fr)-1):
+            a=[z0]+[q for _,q in cb];b=[p for p,_ in cb]+[z1];d=np.array([cum[q]-cum[p] for p,q in zip(a,b)]);r=d.sum()/sum(c)
+            custo=sum(np.log((q+8)/(r*w+8))**2 for q,w in zip(d,c))-.15*sum(min(q-p,60)/60 for p,q in cb)
+            if melhor is None or custo<melhor[0]:melhor=(custo,a,b,v)
+        if melhor and melhor[0]<.5:break
+    _,a,b,v=melhor;out={}
     for id in ids:
         par=[];t=0;W=[]
         for (i2,p),A,E,C in zip(fr,a,b,c):
@@ -37,8 +40,8 @@ def cortar(f,ids,fx=FX,lim=.42):
         s=np.concatenate(par);out[id]=(s*.13/np.sqrt(np.mean(s[np.abs(s)>.03]**2)),W)
     print(f.split('/')[-1],'silêncios',len(sil),'frases',len(fr),'custo %.2f'%melhor[0]);return out
 P={}
-for g in sys.argv[1:]:P.update(cortar(f'{Q}/takes/{g}.wav',GR[g[0]]))
-P.update(cortar(Q+'/takes/celia.wav',['08']));P.update(cortar(Q+'/takes/lia.wav',['15'],FX+',aecho=0.8:0.5:110|230:0.22|0.12'))
+for g in sys.argv[1:]:P.update(cortar(f'{Q}/takes_br/{g}.wav',GR[g[0]]))
+P.update(cortar(Q+'/takes_br/celia.wav',['08'],'rubberband=pitch=0.88,'+FX));P.update(cortar(Q+'/takes_br/lia.wav',['15'],FX+',aecho=0.8:0.5:110|230:0.22|0.12'))
 t=0;pb=0;L=[];M=[]
 for f in OLD['falas']:
     s,w=P[f['id']];t+=f['a']-pb;pb=f['b'];a=t;b=t+len(s)/SR;ts=[]
