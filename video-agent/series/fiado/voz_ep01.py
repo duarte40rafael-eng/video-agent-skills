@@ -36,6 +36,7 @@ for k in range(len(S)):
     c=[s for s in sil if s[0]-.25<=S[k][0]<=s[1]+.25]
     if c:s=min(c,key=lambda s:abs(s[1]-S[k][0]));S[k][0]=s[1];aj+=1;(k and S[k-1].__setitem__(1,s[0]))
 for k in range(1,len(S)):assert S[k][0]>S[k-1][0]+.15,(k,leg[k],S[k-1],S[k])
+for k,x in {36:51.1}.items():S[k-1][1]=x-.04;S[k][0]=x # conferido no som: a fala emenda sem silêncio
 S=[[round(a+INI,3),round(max(b,a+.2)+INI,3)] for a,b in S];D=round(len(v)/SR+INI+FIM,2);n=int(D*30)+2
 x=np.pad(v,(int(INI*SR),int((FIM+1)*SR)));f=SR//30;b=np.sqrt([(x[max(0,int(i*SR/30)-f//2):int(i*SR/30)+f]**2).mean() for i in range(n)]);b=np.clip(b/np.percentile(b[b>.01],88),0,1);b[b<.1]=0
 open('voz_ep01.js','w').write('window.VOZ='+json.dumps(dict(D=D,t=S,boca=[round(float(z),2) for z in b],leg=leg),ensure_ascii=False))
