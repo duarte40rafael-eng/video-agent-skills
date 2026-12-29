@@ -5,7 +5,7 @@ Formato: 2 a 3 min, animação 2D. Cada episódio resolve uma cobrança e abre u
 **Segredo (só a equipe sabe):** a Duda ia nascer sem vida. A vó pediu socorro a 40 criaturas, e cada uma deu um pedaço de si para a menina viver. Cada carimbo de PAGO devolve um pedaço. A Duda está sumindo aos poucos.
 
 **Personagens**
-- Duda, 15: negocia com tudo, faz pergunta na hora errada, esconde o medo assobiando. Moletom amarelo, caderninho na mão.
+- Duda, 15: negocia com tudo, faz pergunta na hora errada, esconde o medo assobiando. Casaco de crochê colorido da vó, lápis no coque, caderninho na mão.
 - Saci, narrador: debochado, mente mal, já sabe a verdade desde o começo. Moletom vermelho com capuz pontudo, uma perna, sem cachimbo.
 - Vó Cema: aparece nos bilhetes. Previu quase tudo.
 - O Cobrador: homem de terno sem rosto, só um carimbo no lugar da boca. Compra dívidas dos outros.
@@ -13,7 +13,7 @@ Formato: 2 a 3 min, animação 2D. Cada episódio resolve uma cobrança e abre u
 | Ep | Quem cobra | O favor | O que a Duda perde (pista) | Final |
 |---|---|---|---|---|
 | 1 | Saci | o PAR de tênis | o assobio | água e canto na porta |
-| 2 | Iara | que alguém diga a verdade: ela desafina | não consegue mais cantar | a Iara pergunta se ela "já começou a sumir" |
+| 2 | Iara | que alguém diga a verdade: ela desafina | não consegue mais cantar | a Iara pergunta se ela já sabe que está sumindo; o Saci vê a lâmpada através da mão da Duda |
 | 3 | Curupira | ajuda para voltar para casa; está perdido e com vergonha | o senso de direção | ela se perde no caminho da escola |
 | 4 | Cuca | uma canção de ninar que não fale mal dela | os sonhos | o Cobrador aparece no lugar do sonho |
 | 5 | Lobisomem | alguém que lembre o nome dele de gente | uma lembrança da vó | **Virada:** Duda liga as pistas. Pagar está custando pedaços dela |

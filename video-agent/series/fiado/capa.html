@@ -1,0 +1,12 @@
+<!DOCTYPE html><meta charset=utf-8><style>@font-face{font-family:Mao;src:url(PatrickHand.woff2)}@font-face{font-family:Cap;src:url(Montserrat.ttf);font-weight:100 900}body{margin:0}canvas{display:block}</style><canvas id=a width=1080 height=1920></canvas><script src=personagens.js></script><script src=cenario.js></script><script>
+usar(document.getElementById('a').getContext('2d'));
+const letra=(t,x,y,s,k,r=0)=>grupo(x,y,r,1,()=>{c.font=`900 ${s}px Cap`;c.textAlign='center';c.lineJoin='round';c.strokeStyle=INK;c.lineWidth=s*.3;c.strokeText(t,0,0);c.fillStyle=k;c.fillText(t,0,0)});
+function capa(){R(0,0,W,H,'#2a1a52');c.save();c.translate(560,900);for(let i=0;i<16;i++){c.rotate(TAU/16);c.beginPath();c.moveTo(0,0);c.lineTo(-170,-1700);c.lineTo(170,-1700);c.fillStyle='rgba(140,106,224,.28)';c.fill()}c.restore();brilho(600,860,820,'rgba(255,170,80,.5)');
+ // o Saci enorme atrás, a Duda na frente com o caderninho
+ grupo(660,2130,0,2.3,()=>saci({semSombra:1,boca:'sorriso',cenho:1.15,ch:48,meia:.12,olhar:[-.55,.55],ponta:.1,cabeca:-.05,me:[-120,-196],md:[128,-344],ld:1,mdm:'aberta'}));
+ grupo(236,2262,0,1.6,()=>duda({semSombra:1,boca:'onda',arreg:1,cenho:-1,ch:56,olhar:[.75,-.75],suor:1,cabeca:-.04,me:[-54,-222],md:[104,-206],item:()=>caderno(-12,-262,-.07,1.3)}));
+ const g=c.createLinearGradient(0,0,0,760);g.addColorStop(0,'rgba(20,10,42,.92)');g.addColorStop(1,'rgba(20,10,42,0)');R(0,0,W,760,g);
+ letra('A VÓ MORREU',540,470,112,'#fff',-.02);letra('DEVENDO',540,595,142,'#ffd25e',-.02);letra('PRO SACI',540,730,142,'#ff5a55',-.02);
+ grupo(540,318,-.02,1,()=>{caixa(-230,-52,460,84,20,'#5a2f8c',10);tx('FIADO · EP. 1',0,8,50,'#fff')})}
+window.setT=()=>{c.setTransform(1,0,0,1,0,0);capa()};document.fonts.load('900 80px Cap').then(()=>{setT(0);window.ok=1});
+</script>
