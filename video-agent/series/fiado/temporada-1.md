@@ -14,7 +14,7 @@ Formato: 2 a 3 min, animação 2D. Cada episódio resolve uma cobrança e abre u
 |---|---|---|---|---|
 | 1 | Saci | o PAR de tênis | o assobio | água e canto na porta |
 | 2 | Iara | que alguém diga a verdade: ela desafina | não consegue mais cantar | a Iara pergunta se ela já sabe que está sumindo; o Saci vê a lâmpada através da mão da Duda |
-| 3 | Curupira | ajuda para voltar para casa; está perdido e com vergonha | o senso de direção | ela se perde no caminho da escola |
+| 3 | Curupira | voltar para casa: ele tem vergonha de dizer que se perdeu, e a mata dele virou estacionamento; a vó plantou a última semente no quintal, e ele passa a morar lá | o senso de direção | a Duda pergunta onde fica a casa dela, parada na frente do portão |
 | 4 | Cuca | uma canção de ninar que não fale mal dela | os sonhos | o Cobrador aparece no lugar do sonho |
 | 5 | Lobisomem | alguém que lembre o nome dele de gente | uma lembrança da vó | **Virada:** Duda liga as pistas. Pagar está custando pedaços dela |
 | 6 | Boitatá | dormir de luz acesa: ele tem medo do escuro | nada: ela se recusa a pagar | o Cobrador compra a dívida e leva algo pior |
