@@ -5,7 +5,7 @@ function forma(f,cor,w=9){c.beginPath();f(c);c.fillStyle=cor;c.fill();if(w){c.st
 const oval=(x,y,a,b,cor,w=9,r=0)=>forma(k=>k.ellipse(x,y,a,b,r,0,TAU),cor,w);
 const caixa=(x,y,l,h,r,cor,w=9)=>forma(k=>k.roundRect(x,y,l,h,r),cor,w);
 function traco(p,cor,w){c.beginPath();c.moveTo(...p[0]);p.length==3?c.quadraticCurveTo(...p[1],...p[2]):p.length==4?c.bezierCurveTo(...p[1],...p[2],...p[3]):c.lineTo(...p[1]);c.strokeStyle=cor;c.lineWidth=w;c.stroke()}
-function grupo(x,y,r,s,f){c.save();c.translate(x,y);c.rotate(r||0);Array.isArray(s)?c.scale(...s):c.scale(s||1,s||1);f();c.restore()}
+function grupo(x,y,r,s,f){if(s===0)return;c.save();c.translate(x,y);c.rotate(r||0);Array.isArray(s)?c.scale(...s):c.scale(s||1,s||1);f();c.restore()}
 // membro de dois segmentos: acha o cotovelo sozinho
 function membro(a,b,L1,L2,lado){const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.min(Math.hypot(dx,dy),L1+L2-1)||1,t=Math.atan2(dy,dx),k=Math.acos(Math.max(-1,Math.min(1,(L1*L1+d*d-L2*L2)/(2*L1*d))));const m=t+lado*k;const e=[a[0]+Math.cos(m)*L1,a[1]+Math.sin(m)*L1],h=[a[0]+Math.cos(t)*d,a[1]+Math.sin(t)*d];return[e,h]}
 function braco(a,b,cor,pele,w,lado,o={}){const[e,h]=membro(a,b,o.L||78,o.L||78,lado),an=Math.atan2(h[1]-e[1],h[0]-e[0]);
@@ -88,7 +88,7 @@ function saci(o={}){const P='#5b3324',S='#47261a',V='#e0262f',VE='#ab1626',b=o.b
  // capuz pontudo atrás
  const pt=o.ponta||0;grupo(0,-342,o.cabeca||0,1,()=>{
  forma(k=>{k.moveTo(-134,-40);k.bezierCurveTo(-164,-210,-84,-268,-10,-300);k.bezierCurveTo(50,-344,132+pt*30,-372+pt*40,186+pt*40,-300+pt*60);k.bezierCurveTo(140+pt*20,-300+pt*30,118,-262,122,-214);k.bezierCurveTo(158,-160,150,-80,134,-40);k.bezierCurveTo(90,26,-90,26,-134,-40)},V);
- traco([[-40,-270],[20,-300],[86,-316]],'#ff6a5e',10);traco([[104,-232],[96,-262],[122,-290]],VE,9);oval(190+pt*40,-292+pt*60,17,17,'#ffd23f');
+ traco([[-40,-270],[20,-300],[86,-316]],'#ff6a5e',10);traco([[104,-232],[96,-262],[122,-290]],VE,9);oval(190+pt*40,-292+pt*60,17,17,globalThis.GORRO||'#ffd23f');
  oval(0,-108,119,116,VE,8);
  forma(k=>{k.moveTo(-104,-134);k.bezierCurveTo(-104,-228,104,-228,104,-134);k.bezierCurveTo(108,-40,58,4,0,4);k.bezierCurveTo(-58,4,-108,-40,-104,-134)},P,8);
  // cabelinho crespo aparecendo
