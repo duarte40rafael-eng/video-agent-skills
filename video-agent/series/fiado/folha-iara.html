@@ -1,0 +1,25 @@
+<!DOCTYPE html><meta charset=utf-8><style>@font-face{font-family:Mao;src:url(PatrickHand.woff2)}@font-face{font-family:Cap;src:url(Montserrat.ttf);font-weight:100 900}body{margin:0}canvas{display:block}</style><canvas id=a width=1080 height=1920></canvas><canvas id=b width=1080 height=1920></canvas><canvas id=f width=1080 height=1080></canvas><script src=personagens.js></script><script src=cenario.js></script><script>
+const X=i=>usar(document.getElementById(i).getContext('2d')),nota=(x,y,s,r,k)=>grupo(x,y,r,s,()=>{for(const[w,q]of[[20,INK],[8,k]]){traco([[17,0],[17,-74]],q,w);traco([[17,-74],[40,-62],[46,-38]],q,w)}oval(0,0,22,16,k,7,-.3)});
+const mic={md:[86,-318],ld:-1,item:()=>escova(98,-352,.18,.95)};
+function folha(){X('a');R(0,0,W,H,'#f6e6c4');for(let y=250;y<H;y+=58)R(0,y,W,3,'rgba(90,120,190,.16)');R(74,0,4,H,'rgba(220,60,60,.35)');tx('IARA',540,150,140,'#0f7d6d');tx('300 anos de carreira. zero elogio sincero.',540,212,46,INK,'Mao',400);
+ oval(560,1062,430,46,'rgba(60,150,200,.35)',0);oval(560,1062,330,30,'rgba(150,215,240,.6)',0);grupo(500,1050,0,1.2,()=>iara({boca:'lado',cenho:-.2,cenho2:-.6,ch2:66,meia:.22,olhar:[.3,.05],cabeca:.04,me:[-112,-196],...mic}));
+ const p=(x,y,t,a)=>{tx(t,x,y,38,'#0f7d6d','Mao',400);traco(a,'#0f7d6d',4)};p(906,420,'vitória-régia',[[796,410],[750,392],[700,372]]);p(170,500,'brinco: boia',[[190,560],[230,600],[322,584]]);p(170,544,'de pesca',[[190,560],[190,560]]);p(900,640,'escova = microfone',[[748,628],[710,610],[664,590]]);
+ [['cantando',{boca:'grito',cenho:-.7,pisca:1,...mic,cabeca:-.08}],['ofendida',{boca:'bico',cenho:1.2,ch:46,meia:.25,olhar:[-.7,.1]}],['descobriu...',{boca:'onda',arreg:1,cenho:-1,ch:62,agua:1,olhar:[0,.1]}],['envergonhada',{boca:'nada',cenho:-1,olhar:[.2,.9],lagrima:1,cabeca:.08}],['aliviada',{boca:'sorriso',feliz:1,cenho:-.4,cabeca:-.05}],['"tá sumindo?"',{boca:'fala',ab:.2,cenho:-.6,olhar:[-.8,.2]}]].forEach(([t,o],i)=>{const x=60+(i%3)*330,y=1140+(i/3|0)*385;c.save();c.beginPath();c.roundRect(x,y,300,300,26);c.fillStyle=i<3?'#ff9fc0':'#6fb1f0';c.fill();c.clip();grupo(x+148,y+515,0,.72,()=>iara({...o,semSombra:1,semCauda:1}));c.restore();c.beginPath();c.roundRect(x,y,300,300,26);c.strokeStyle=INK;c.lineWidth=8;c.stroke();tx(t,x+150,y+346,40,INK,'Mao',400)})}
+function cena(){X('b');HORA=65;parede();
+ // cozinha: azulejo, janela, pia
+ for(let i=0;i<9;i++)for(let j=0;j<4;j++)caixa(i*122-8,860+j*96,116,90,6,(i+j)%2?'#3b2f6e':'#443680',5);
+ caixa(90,330,270,330,14,'#141338',12);oval(250,440,54,54,'#fff0c0',0);oval(230,428,46,46,'#141338',0);R(218,336,12,318,INK);R(96,490,258,12,INK);
+ caixa(660,330,360,300,12,'#a9634f',11);R(836,336,9,288,INK);oval(812,480,11,11,'#ffd25e',6);oval(870,480,11,11,'#ffd25e',6);
+ caixa(470,1180,640,60,12,'#c9ced6',11);caixa(500,1236,600,500,8,'#a9634f',11);R(796,1240,9,490,INK);traco([[1000,1180],[1000,1010],[900,1010],[900,1050]],INK,40);traco([[1000,1180],[1000,1010],[900,1010],[900,1050]],'#dfe5ea',22);
+ grupo(690,1196,0,1.28,()=>iara({semSombra:1,boca:'grito',cenho:-.8,pisca:1,cabeca:-.1,me:[-150,-330],le:-1,mm:'aberta',...mic}));
+ for(const[x,y,r,k]of[[470,560,-.3,'#ff9fc0'],[560,420,.2,'#ffd25e'],[960,760,.3,'#7fe8ff'],[420,720,.15,'#7fe8ff']])nota(x,y,1.4,r,k);
+ for(const[x,y]of[[430,470],[520,650],[1010,650]])grupo(x,y,.2,1.2,()=>{for(const p of[[[-22,-22],[-4,-2]],[[-4,-2],[-14,6]],[[-14,6],[14,30]]])traco(p,'#fff',7)});
+ grupo(250,1770,0,1.18,()=>duda({semSombra:1,boca:'onda',arreg:1,cenho:-.9,olhar:[.85,-.5],suor:1,me:[-172,-346],le:-1,md:[172,-346],ld:1,mm:'aberta',mdm:'aberta'}));
+ c.save();c.globalAlpha=.8;const ag=(y,k,a)=>{c.beginPath();c.moveTo(-10,1950);c.lineTo(-10,y);for(let x=0;x<=1100;x+=20)c.lineTo(x,y+S(x*.017+a)*13);c.lineTo(1090,1950);c.closePath();c.fillStyle=k;c.fill()};ag(1520,'#2f7fc4',0);c.globalAlpha=.6;ag(1585,'#49a5e0',2);c.restore();c.beginPath();for(let x=0;x<=1100;x+=20)c.lineTo(x,1520+S(x*.017)*13);c.strokeStyle='#c4f0ff';c.lineWidth=9;c.stroke();
+ // Saci boiando numa panela, dedo nos ouvidos
+ grupo(560,1660,.05,1,()=>{c.save();c.beginPath();c.rect(-400,-900,800,870);c.clip();grupo(0,60,0,.92,()=>saci({semSombra:1,boca:'onda',cenho:-1,pisca:0,olhar:[.4,-.7],me:[-122,-452],le:1,mm:'aponta',md:[122,-452],ld:-1,mdm:'aponta'}));c.restore();forma(k=>{k.moveTo(-150,-60);k.lineTo(150,-60);k.quadraticCurveTo(144,70,90,80);k.lineTo(-90,80);k.quadraticCurveTo(-144,70,-150,-60)},'#8a93a5',10);caixa(-164,-78,328,30,14,'#c9ced6',9)});
+ vinheta(.55);legenda('E aí...|ela *cantou*.',1,1770)}
+function foto(){X('f');R(0,0,1080,1080,'#ffd25e');c.save();c.translate(540,560);for(let i=0;i<14;i++){c.rotate(TAU/14);c.beginPath();c.moveTo(0,0);c.lineTo(-180,-1200);c.lineTo(180,-1200);c.fillStyle='#ffb93d';c.fill()}c.restore();
+ grupo(488,1640,0,2.08,()=>saci({semSombra:1,boca:'sorriso',cenho:.8,cenho2:-.6,ch:48,ch2:60,meia:.2,olhar:[.1,.05],ponta:-.15}))}
+document.fonts.load('900 80px Cap').then(()=>document.fonts.load('40px Mao')).then(()=>{folha();cena();foto();window.ok=1});
+</script>
