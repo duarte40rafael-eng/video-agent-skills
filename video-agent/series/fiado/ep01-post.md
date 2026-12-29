@@ -1,9 +1,9 @@
-# FIADO, ep. 1: O par
+# Devendo pro Saci, ep. 1: O par
 
 **Legenda:**
-A vó dela morreu devendo 40 favores. E o primeiro a ir cobrar fui eu 🌪️ Você viu o que ficou na minha mão no final? 👀 Ep. 1 de FIADO
+A vó dela morreu devendo 40 favores. E o primeiro a ir cobrar fui eu 🌪️ Você viu o que ficou na minha mão no final? 👀 Ep. 1 de Devendo pro Saci
 
-#fiado #saci #folclorebrasileiro #animacao #historias
+#devendoprosaci #saci #folclorebrasileiro #animacao #historias
 
 **Comentário para fixar:** Faltam 39. Qual criatura da lista você quer ver cobrando? 📒
 

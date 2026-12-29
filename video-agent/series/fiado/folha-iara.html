@@ -19,7 +19,8 @@ function cena(){X('b');HORA=65;parede();
  // Saci boiando numa panela, dedo nos ouvidos
  grupo(560,1660,.05,1,()=>{c.save();c.beginPath();c.rect(-400,-900,800,870);c.clip();grupo(0,60,0,.92,()=>saci({semSombra:1,boca:'onda',cenho:-1,pisca:0,olhar:[.4,-.7],me:[-122,-452],le:1,mm:'aponta',md:[122,-452],ld:-1,mdm:'aponta'}));c.restore();forma(k=>{k.moveTo(-150,-60);k.lineTo(150,-60);k.quadraticCurveTo(144,70,90,80);k.lineTo(-90,80);k.quadraticCurveTo(-144,70,-150,-60)},'#8a93a5',10);caixa(-164,-78,328,30,14,'#c9ced6',9)});
  vinheta(.55);legenda('E aí...|ela *cantou*.',1,1770)}
-function foto(){X('f');R(0,0,1080,1080,'#ffd25e');c.save();c.translate(540,560);for(let i=0;i<14;i++){c.rotate(TAU/14);c.beginPath();c.moveTo(0,0);c.lineTo(-180,-1200);c.lineTo(180,-1200);c.fillStyle='#ffb93d';c.fill()}c.restore();
- grupo(488,1640,0,2.08,()=>saci({semSombra:1,boca:'sorriso',cenho:.8,cenho2:-.6,ch:48,ch2:60,meia:.2,olhar:[.1,.05],ponta:-.15}))}
+function foto(){X('f');R(0,0,1080,1080,'#6a3bb0');c.save();c.translate(540,560);for(let i=0;i<14;i++){c.rotate(TAU/14);c.beginPath();c.moveTo(0,0);c.lineTo(-180,-1200);c.lineTo(180,-1200);c.fillStyle='#7d4cc6';c.fill()}c.restore();
+ grupo(455,1752,0,2.3,()=>{saci({semSombra:1,boca:'sorriso',cenho:.8,cenho2:-.6,ch:48,ch2:60,meia:.2,olhar:[.1,.05],ponta:-.15});
+  grupo(184,-640,.18,1,()=>{oval(0,0,33,33,'#ffd23f',8);oval(0,0,22,22,'#ffe88a',0);tx('$',0,13,37,'#a8660c')})})}
 document.fonts.load('900 80px Cap').then(()=>document.fonts.load('40px Mao')).then(()=>{folha();cena();foto();window.ok=1});
 </script>
