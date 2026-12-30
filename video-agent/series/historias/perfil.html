@@ -1,0 +1,28 @@
+<!DOCTYPE html><meta charset=utf-8><style>body{margin:0}canvas{display:block}</style><canvas id=a width=1080 height=1080></canvas><script>
+// foto de perfil da conta "Não Era Pra Você Ver": olho na fechadura; a pupila é alguém parado na porta
+const c=document.getElementById('a').getContext('2d'),INK='#0b0f14',T=Math.PI*2;
+const f=(d,k,w=0)=>{c.beginPath();d();if(k){c.fillStyle=k;c.fill()}if(w){c.strokeStyle=INK;c.lineWidth=w;c.lineJoin='round';c.stroke()}};
+// porta
+c.fillStyle='#12343b';c.fillRect(0,0,1080,1080);
+for(let i=0;i<6;i++){c.fillStyle=i%2?'#153d45':'#103038';c.fillRect(i*180,0,180,1080);c.fillStyle=INK;c.fillRect(i*180-4,0,8,1080)}
+c.strokeStyle='rgba(8,14,18,.55)';c.lineWidth=7;c.lineCap='round';for(const[x,y,h]of[[70,120,220],[118,520,260],[250,60,150],[905,100,240],[1010,430,300],[960,800,180],[60,860,150],[800,20,90]]){c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+14,y+h/2,x,y+h);c.stroke()}
+let g=c.createRadialGradient(540,500,200,540,500,620);g.addColorStop(0,'rgba(255,214,90,.42)');g.addColorStop(1,'rgba(255,214,90,0)');c.fillStyle=g;c.fillRect(0,0,1080,1080);
+// fechadura
+const key=e=>()=>{const r=330+e,a=.92;c.arc(540,430,r,Math.PI/2+a*.62,Math.PI/2-a*.62);c.lineTo(540+235+e,985+e*.6);c.lineTo(540-235-e,985+e*.6);c.closePath()};
+f(key(46),'#c98a2b',26);f(key(14),'#8a5a1c',0);f(key(0),'#ffd65a',22);
+c.save();c.beginPath();key(0)();c.clip();
+g=c.createLinearGradient(0,100,0,985);g.addColorStop(0,'#1c0f16');g.addColorStop(1,'#3a1420');c.fillStyle=g;c.fillRect(0,0,1080,1080);
+// pele em volta e olho
+f(()=>c.ellipse(540,450,420,330,0,0,T),'#7b4a38');f(()=>c.ellipse(540,455,330,236,0,0,T),'#5d3430');
+const olho=()=>{c.moveTo(232,452);c.bezierCurveTo(340,212,740,212,848,452);c.bezierCurveTo(740,668,340,668,232,452);c.closePath()};
+f(olho,'#fff6e0',24);c.save();c.beginPath();olho();c.clip();
+c.strokeStyle='#e2574c';c.lineWidth=8;for(const l of[-1,1])for(const[p]of[[[[300,452],[250,440],[205,462]]],[[[285,410],[245,395],[210,400]]],[[[290,498],[250,515],[215,505]]]]){c.beginPath();p.forEach(([x,y],i)=>c[i?'lineTo':'moveTo'](540+l*x,y));c.stroke()}
+f(()=>c.arc(540,442,176,0,T),'#e0262f',18);c.strokeStyle='#ff7a4d';c.lineWidth=9;for(let i=0;i<20;i++){const a=i/20*T;c.beginPath();c.moveTo(540+Math.cos(a)*132,442+Math.sin(a)*132);c.lineTo(540+Math.cos(a)*158,442+Math.sin(a)*158);c.stroke()}
+f(()=>c.arc(540,442,120,0,T),INK);
+// porta acesa com silhueta dentro da pupila
+f(()=>c.rect(490,352,100,176),'#ffd65a');f(()=>c.arc(540,410,21,0,T),INK);f(()=>{c.moveTo(512,530);c.lineTo(514,456);c.quadraticCurveTo(516,434,540,434);c.quadraticCurveTo(564,434,566,456);c.lineTo(568,530);c.closePath()},INK);
+f(()=>c.arc(438,362,28,0,T),'#fff');c.restore();
+f(()=>{c.moveTo(214,440);c.bezierCurveTo(340,180,740,180,866,440);c.bezierCurveTo(740,246,340,246,214,440);c.closePath()},'#5d3430',20);
+c.restore();f(key(0),null,22);
+g=c.createRadialGradient(540,520,380,540,540,740);g.addColorStop(0,'rgba(4,8,12,0)');g.addColorStop(1,'rgba(4,8,12,.8)');c.fillStyle=g;c.fillRect(0,0,1080,1080);
+</script>
