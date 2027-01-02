@@ -1,0 +1,6 @@
+// uso: node render.cjs pagina.html saida.mp4 quadroInicial quadroFinal   |   node render.cjs pagina.html saida.png t1,t2,...  (conferência)
+const {chromium}=require('playwright'),{spawn,execFileSync}=require('child_process'),fs=require('fs'),os=require('os');
+(async()=>{const[pg,o,a,z]=process.argv.slice(2),b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>{console.log('ERRO',e.message);process.exit(1)});await p.goto('file://'+require('path').resolve(pg));await p.waitForFunction(()=>window.ok);
+if(o.endsWith('.png')){const d=fs.mkdtempSync(os.tmpdir()+'/q-'),T=a.split(',');for(let i=0;i<T.length;i++){await p.evaluate(t=>setT(t),+T[i]);await p.screenshot({path:`${d}/${String(i).padStart(3,'0')}.png`})}execFileSync('ffmpeg',['-v','error','-y','-i',d+'/%03d.png','-vf',`scale=300:-1,tile=8x${Math.ceil(T.length/8)}`,'-frames:v','1',o])}
+else{const f=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-framerate','30','-c:v','mjpeg','-i','-','-c:v','libx264','-crf','17','-preset','veryfast','-pix_fmt','yuv420p',o],{stdio:['pipe','inherit','inherit']});
+for(let i=+a;i<+z;i++){await p.evaluate(t=>setT(t),i/30);const q=await p.screenshot({type:'jpeg',quality:95});if(!f.stdin.write(q))await new Promise(r=>f.stdin.once('drain',r))}f.stdin.end();await new Promise(r=>f.on('close',r))}await b.close()})()

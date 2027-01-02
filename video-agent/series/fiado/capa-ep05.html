@@ -1,0 +1,11 @@
+<!DOCTYPE html><meta charset=utf-8><style>@font-face{font-family:Mao;src:url(PatrickHand.woff2)}@font-face{font-family:Cap;src:url(Montserrat.ttf);font-weight:100 900}body{margin:0}canvas{display:block}</style><canvas id=a width=1080 height=1920></canvas><script src=personagens.js></script><script src=cenario.js></script><script>const pe=0</script><script src=cuca.js></script><script src=lobo.js></script><script>
+usar(document.getElementById('a').getContext('2d'));
+const letra=(t,x,y,s,k,r=0)=>grupo(x,y,r,1,()=>{c.font=`900 ${s}px Cap`;c.textAlign='center';c.lineJoin='round';c.strokeStyle=INK;c.lineWidth=s*.3;c.strokeText(t,0,0);c.fillStyle=k;c.fillText(t,0,0)});
+function capa(){R(0,0,W,H,'#1f3a6a');c.save();c.translate(560,1100);for(let i=0;i<16;i++){c.rotate(TAU/16);c.beginPath();c.moveTo(0,0);c.lineTo(-170,-1800);c.lineTo(170,-1800);c.fillStyle='rgba(120,180,240,.2)';c.fill()}c.restore();oval(620,1130,430,430,'#fff0c0',12);brilho(620,1130,900,'rgba(255,240,190,.4)');
+ grupo(675,2190,0,1.62,()=>lobo({semSombra:1,semCauda:1,boca:'triste',agua:1,orelha:-.3,cenho:-1.1,ch:58,olhar:[-.1,.2],me:[-78,-350],md:[78,-350],item:()=>coleira(0,-345,1.15,0,'')}));
+ grupo(210,2150,0,1.15,()=>duda({semSombra:1,boca:'bico',cenho:-.4,cenho2:-.9,ch2:62,olhar:[.9,-.3],me:[-60,-205],md:[52,-332],ld:1}));
+ const g=c.createLinearGradient(0,0,0,860);g.addColorStop(0,'rgba(14,16,52,.96)');g.addColorStop(1,'rgba(14,16,52,0)');R(0,0,W,860,g);
+ letra('ELE ESQUECEU',540,452,108,'#fff',-.02);letra('O PRÓPRIO',540,606,126,'#ffd25e',-.02);letra('NOME',540,746,146,'#ffd25e',-.02);
+ grupo(540,318,-.02,1,()=>{caixa(-360,-52,720,84,20,'#5a2f8c',10);tx('EP. 5 · LOBISOMEM',0,8,46,'#fff')})}
+window.setT=()=>{c.setTransform(1,0,0,1,0,0);capa()};document.fonts.load('900 80px Cap').then(()=>{setT(0);window.ok=1});
+</script>

@@ -1,0 +1,100 @@
+{
+ "scenes": [
+  {
+   "id": "01",
+   "text": "No meu prédio tem uma regra: nunca conte os degraus da escada."
+  },
+  {
+   "id": "02",
+   "text": "A placa é escrita à mão. Ninguém sabe quem escreveu."
+  },
+  {
+   "id": "03",
+   "text": "É claro que a gente contou."
+  },
+  {
+   "id": "04",
+   "text": "Subindo, deu vinte."
+  },
+  {
+   "id": "05",
+   "text": "Descendo, deu dezenove."
+  },
+  {
+   "id": "06",
+   "text": "Fui perguntar para a dona Célia, do primeiro andar."
+  },
+  {
+   "id": "07",
+   "text": "Ela ficou pálida."
+  },
+  {
+   "id": "08",
+   "text": "Vocês estavam em quantos?",
+   "voice": "pf_dora"
+  },
+  {
+   "id": "09",
+   "text": "Eu falei: Como assim? Eu fui sozinho."
+  },
+  {
+   "id": "10",
+   "text": "Mas eu tinha dito: a gente."
+  },
+  {
+   "id": "11",
+   "text": "Corri para casa. Na mesa, três pratos. E quatro cadeiras."
+  },
+  {
+   "id": "12",
+   "text": "No meu quarto tinha duas camas."
+  },
+  {
+   "id": "13",
+   "text": "Eu sou filho único."
+  },
+  {
+   "id": "14",
+   "text": "Debaixo do outro travesseiro, achei um bilhete:"
+  },
+  {
+   "id": "15",
+   "text": "Se você me esquecer, conte de trás para a frente.",
+   "voice": "pf_dora"
+  },
+  {
+   "id": "16",
+   "text": "Voltei para a escada à meia-noite."
+  },
+  {
+   "id": "17",
+   "text": "Dezenove."
+  },
+  {
+   "id": "18",
+   "text": "Dezoito."
+  },
+  {
+   "id": "19",
+   "text": "Dezessete."
+  },
+  {
+   "id": "20",
+   "text": "No um, alguém segurou a minha mão."
+  },
+  {
+   "id": "21",
+   "text": "Era a Lia. A minha irmã.",
+   "falar": "Era a Lía. A minha irmã!",
+   "vel": 0.9
+  },
+  {
+   "id": "23",
+   "text": "Só aí eu reparei na placa. A letra era minha."
+  },
+  {
+   "id": "24",
+   "text": "Então, quem mais eu esqueci?"
+  }
+ ]
+}

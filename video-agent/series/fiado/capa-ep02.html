@@ -1,0 +1,12 @@
+<!DOCTYPE html><meta charset=utf-8><style>@font-face{font-family:Mao;src:url(PatrickHand.woff2)}@font-face{font-family:Cap;src:url(Montserrat.ttf);font-weight:100 900}body{margin:0}canvas{display:block}</style><canvas id=a width=1080 height=1920></canvas><script src=personagens.js></script><script src=cenario.js></script><script>
+usar(document.getElementById('a').getContext('2d'));
+const letra=(t,x,y,s,k,r=0)=>grupo(x,y,r,1,()=>{c.font=`900 ${s}px Cap`;c.textAlign='center';c.lineJoin='round';c.strokeStyle=INK;c.lineWidth=s*.3;c.strokeText(t,0,0);c.fillStyle=k;c.fillText(t,0,0)});
+function capa(){R(0,0,W,H,'#6d1540');c.save();c.translate(560,980);for(let i=0;i<16;i++){c.rotate(TAU/16);c.beginPath();c.moveTo(0,0);c.lineTo(-170,-1700);c.lineTo(170,-1700);c.fillStyle='rgba(255,90,140,.26)';c.fill()}c.restore();brilho(640,1000,820,'rgba(255,170,120,.4)');
+ grupo(640,2180,0,2.05,()=>iara({semSombra:1,semCauda:1,boca:'grito',cenho:-.8,pisca:1,cabeca:-.06,me:[-150,-330],le:-1,mm:'aberta',md:[86,-318],ld:-1,item:()=>escova(98,-352,.18,.95)}));
+ grupo(200,2230,0,1.45,()=>duda({semSombra:1,boca:'onda',arreg:1,cenho:-1,ch:56,olhar:[.75,-.6],suor:1,cabeca:-.05,me:[-120,-452],le:1,md:[124,-452],ld:-1,mm:'aponta',mdm:'aponta'}));
+ c.save();c.globalAlpha=.86;c.beginPath();c.moveTo(-10,1930);for(let x=-10;x<=1100;x+=20)c.lineTo(x,1735+Math.sin(x*.016)*18);c.lineTo(1100,1930);c.closePath();c.fillStyle='#2f7fc4';c.fill();c.strokeStyle='#c4f0ff';c.lineWidth=11;c.stroke();c.restore();
+ const g=c.createLinearGradient(0,0,0,800);g.addColorStop(0,'rgba(40,6,28,.92)');g.addColorStop(1,'rgba(40,6,28,0)');R(0,0,W,800,g);
+ letra('ELA AFUNDA',540,470,118,'#fff',-.02);letra('NAVIO',540,612,170,'#7fe8ff',-.02);letra('CANTANDO',540,748,142,'#ffd25e',-.02);
+ grupo(540,318,-.02,1,()=>{caixa(-290,-52,580,84,20,'#5a2f8c',10);tx('EP. 2 · A VERDADE',0,8,50,'#fff')})}
+window.setT=()=>{c.setTransform(1,0,0,1,0,0);capa()};document.fonts.load('900 80px Cap').then(()=>{setT(0);window.ok=1});
+</script>

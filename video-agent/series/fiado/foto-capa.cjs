@@ -1,0 +1,1 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log('ERRO',e.message));await p.goto('file://'+process.cwd()+'/'+(process.argv[2]||'capa.html'));await p.waitForFunction(()=>window.ok);await p.screenshot({path:process.argv[3]||'capa-ep01.png'});await b.close()})()
